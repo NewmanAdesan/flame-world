@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reliable Wholesale Supply for UK Convenience Stores | FLAME WORLD LIMITED</title>
+  <meta name="description" content="FLAME WORLD LIMITED is a trusted family-run wholesaler supplying confectionery, drinks, personal care items, and everyday retail essentials to independent shops across the UK." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #f97316;
+      --orange-dark: #ea6c0a;
+      --orange-light: #fff7ed;
+      --orange-mid: #ffedd5;
+      --dark: #1c1917;
+      --text: #292524;
+      --text-mid: #57534e;
+      --text-light: #a8a29e;
+      --border: #e7e5e4;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.25rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-logo {
+      display: flex; align-items: center;
+      gap: 9px; text-decoration: none; z-index: 201;
+    }
+
+    .navbar-logo-mark {
+      width: 32px; height: 32px;
+      background: var(--orange); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; font-weight: 800; color: white; flex-shrink: 0;
+    }
+
+    .navbar-logo-name {
+      font-size: 0.82rem; font-weight: 800;
+      color: var(--dark); letter-spacing: -0.3px; line-height: 1;
+    }
+
+    .navbar-logo-sub {
+      font-size: 0.55rem; font-weight: 600;
+      color: var(--text-light); letter-spacing: 0.08em;
+      text-transform: uppercase; line-height: 1;
+    }
+
+    .navbar-links {
+      display: none; align-items: center;
+      gap: 2rem; list-style: none;
+    }
+
+    .navbar-links a {
+      text-decoration: none; font-size: 0.875rem;
+      font-weight: 500; color: var(--text-mid); transition: color 0.2s;
+    }
+
+    .navbar-links a:hover { color: var(--text); }
+
+    .hamburger {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      width: 40px; height: 40px;
+      border-radius: 10px; border: 1.5px solid var(--border);
+      background: white; cursor: pointer; gap: 5px;
+      z-index: 201;
+      transition: border-color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .hamburger:hover { border-color: var(--orange); background: var(--orange-light); }
+
+    .hamburger-line {
+      width: 18px; height: 2px; background: var(--dark);
+      border-radius: 2px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: center;
+    }
+
+    .hamburger.open .hamburger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 190; background: white;
+      display: flex; flex-direction: column;
+      padding: 80px 1.5rem 2rem;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.open { transform: translateX(0); }
+
+    .mobile-menu-badge {
+      display: flex; align-items: center;
+      gap: 6px; margin-bottom: 1.5rem;
+    }
+
+    .mobile-menu-badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%; background: var(--orange);
+    }
+
+    .mobile-menu-badge-text {
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .mobile-menu-links {
+      display: flex; flex-direction: column;
+      gap: 0; flex: 1; margin-bottom: 2rem;
+    }
+
+    .mobile-menu-link {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--dark); letter-spacing: -0.3px;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu-link:first-child { border-top: 1px solid var(--border); }
+    .mobile-menu-link:hover { color: var(--orange); }
+
+    .mobile-menu-arrow {
+      width: 28px; height: 28px;
+      background: var(--orange-light); border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-cta {
+      display: flex; flex-direction: column; gap: 0.65rem;
+    }
+
+    .mobile-cta-btn {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 1rem; border-radius: 14px;
+      font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
+    }
+
+    .mobile-cta-primary { background: var(--orange); color: white; }
+    .mobile-cta-primary:hover { background: var(--orange-dark); }
+
+    .mobile-cta-secondary {
+      background: var(--orange-light); color: var(--orange);
+      border: 1px solid rgba(249,115,22,0.2);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--orange-light);
+      padding: 80px 1.25rem 2.5rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 280px; height: 280px;
+      background: radial-gradient(ellipse at 90% 10%, rgba(249,115,22,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1120px; margin: 0 auto; width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(249,115,22,0.1);
+      border: 1px solid rgba(249,115,22,0.25);
+      border-radius: 100px;
+      padding: 5px 12px; margin-bottom: 1.1rem;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%; background: var(--orange);
+    }
+
+    .hero-badge-text {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .hero-headline {
+      font-size: clamp(2rem, 8vw, 3.8rem);
+      font-weight: 800; color: var(--dark);
+      line-height: 1.05; letter-spacing: -1.5px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-headline span { color: var(--orange); }
+
+    .hero-subline {
+      font-size: 0.975rem; color: var(--text-mid);
+      line-height: 1.7; margin-bottom: 1.5rem;
+      max-width: 520px;
+    }
+
+    .hero-subline strong { color: var(--text); font-weight: 600; }
+
+    .hero-buttons {
+      display: flex; flex-direction: column;
+      gap: 0.65rem; margin-bottom: 1.75rem;
+    }
+
+    .btn-primary {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; background: var(--orange); color: white;
+      border: none; border-radius: 14px;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.2s; min-height: 50px; width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-dark);
+      box-shadow: 0 8px 24px rgba(249,115,22,0.35);
+    }
+
+    .btn-secondary {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; background: white; color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.2s; min-height: 50px; width: 100%;
+    }
+
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* Hero metrics — 2x2 on mobile */
+    .hero-metrics {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .hero-metric {
+      padding: 1rem 1.25rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+
+    .hero-metric:nth-child(2) { border-right: none; }
+    .hero-metric:nth-child(3) { border-bottom: none; }
+    .hero-metric:nth-child(4) { border-right: none; border-bottom: none; }
+
+    .hero-metric-value {
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--orange); letter-spacing: -0.5px; line-height: 1;
+    }
+
+    .hero-metric-label {
+      font-size: 0.62rem; font-weight: 500;
+      color: var(--text-light);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    /* ── SECTION BASE ── */
+    .section-pad { padding: 2.5rem 1.25rem; }
+    .section-inner { max-width: 1120px; margin: 0 auto; }
+
+    .section-eyebrow {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 0.5rem; display: block;
+    }
+
+    .section-headline {
+      font-size: clamp(1.55rem, 5vw, 2.4rem);
+      font-weight: 800; color: var(--dark);
+      line-height: 1.1; letter-spacing: -0.8px;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-headline span { color: var(--orange); }
+
+    .section-subline {
+      font-size: 0.925rem; color: var(--text-mid);
+      line-height: 1.7; margin-bottom: 1.5rem;
+    }
+
+    /* ── WHO WE SUPPLY ── */
+    .who-supply { background: white; }
+
+    .retailer-list {
+      display: flex; flex-direction: column;
+      gap: 0.55rem; margin-bottom: 1.25rem;
+    }
+
+    .retailer-item {
+      display: flex; align-items: center;
+      gap: 0.75rem; padding: 0.8rem 1rem;
+      background: var(--orange-light);
+      border: 1px solid rgba(249,115,22,0.15);
+      border-radius: 12px; transition: all 0.2s;
+    }
+
+    .retailer-item:hover {
+      border-color: rgba(249,115,22,0.35);
+      transform: translateX(3px);
+    }
+
+    .retailer-icon {
+      width: 28px; height: 28px;
+      background: var(--orange); border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .retailer-name {
+      font-size: 0.875rem; font-weight: 600; color: var(--dark);
+    }
+
+    .who-callout {
+      background: var(--dark); border-radius: 16px; padding: 1.5rem;
+    }
+
+    .who-callout-title {
+      font-size: 0.975rem; font-weight: 700;
+      color: white; margin-bottom: 0.55rem;
+    }
+
+    .who-callout-text {
+      font-size: 0.85rem; color: rgba(255,255,255,0.6);
+      line-height: 1.7; margin-bottom: 1.1rem;
+    }
+
+    .who-callout-highlight {
+      display: flex; align-items: center; gap: 0.65rem;
+      background: rgba(249,115,22,0.15);
+      border: 1px solid rgba(249,115,22,0.25);
+      border-radius: 10px; padding: 0.7rem 0.875rem;
+    }
+
+    .who-callout-highlight span {
+      font-size: 0.825rem; font-weight: 600; color: var(--orange);
+    }
+
+    /* ── WHAT WE SUPPLY ── */
+    .what-supply { background: var(--orange-light); }
+
+    /* Mobile: 1 column. Tablet+: 2 column. Desktop: 3 column */
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.1rem;
+      transition: all 0.2s;
+      position: relative; overflow: hidden;
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+
+    /* Horizontal layout on mobile — icon left, text right */
+    .product-card-body { flex: 1; }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0; width: 3px;
+      background: var(--orange); opacity: 0; transition: opacity 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: rgba(249,115,22,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(249,115,22,0.1);
+    }
+
+    .product-card:hover::before { opacity: 1; }
+
+    .product-card-icon {
+      font-size: 1.5rem; flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: var(--orange-mid);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .product-card-title {
+      font-size: 0.875rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 0.3rem;
+    }
+
+    .product-card-desc {
+      font-size: 0.775rem; color: var(--text-mid); line-height: 1.5;
+    }
+
+    /* ── WHY CHOOSE US ── */
+    .why-choose { background: white; }
+
+    .reasons-list {
+      display: flex; flex-direction: column;
+      gap: 0.55rem; margin-bottom: 1.25rem;
+    }
+
+    .reason-item {
+      display: flex; align-items: center;
+      gap: 0.75rem; padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px; transition: all 0.2s;
+    }
+
+    .reason-item:hover {
+      border-color: rgba(249,115,22,0.3);
+      background: var(--orange-light);
+    }
+
+    .reason-check {
+      width: 20px; height: 20px;
+      background: var(--orange); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .reason-text { font-size: 0.875rem; font-weight: 600; color: var(--dark); }
+
+    .why-closing {
+      background: var(--dark); border-radius: 16px; padding: 1.5rem;
+    }
+
+    .why-closing-quote {
+      font-size: 0.975rem; font-weight: 700; color: white;
+      line-height: 1.5; margin-bottom: 0.65rem;
+      border-left: 3px solid var(--orange); padding-left: 1rem;
+    }
+
+    .why-closing-sub {
+      font-size: 0.825rem; color: rgba(255,255,255,0.5); line-height: 1.7;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--dark);
+      padding: 2.5rem 1.25rem;
+      position: relative; overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 400px; height: 300px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(249,115,22,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      position: relative; z-index: 1;
+      max-width: 1120px; margin: 0 auto; text-align: center;
+    }
+
+    .cta-eyebrow {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 0.65rem; display: block;
+    }
+
+    .cta-headline {
+      font-size: clamp(1.6rem, 6vw, 2.8rem);
+      font-weight: 800; color: white;
+      line-height: 1.1; letter-spacing: -1px; margin-bottom: 0.75rem;
+    }
+
+    .cta-headline span { color: var(--orange); }
+
+    .cta-subline {
+      font-size: 0.925rem; color: rgba(255,255,255,0.55);
+      line-height: 1.7; max-width: 440px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .cta-buttons { display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .btn-cta-primary {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; background: var(--orange); color: white;
+      border: none; border-radius: 14px;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.2s; min-height: 50px;
+    }
+
+    .btn-cta-primary:hover {
+      background: var(--orange-dark);
+      box-shadow: 0 8px 24px rgba(249,115,22,0.4);
+    }
+
+    .btn-cta-ghost {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.06); color: white;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.2s; min-height: 50px;
+    }
+
+    .btn-cta-ghost:hover {
+      border-color: rgba(249,115,22,0.5); color: var(--orange);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #0c0a09;
+      padding: 2.5rem 1.25rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-inner { max-width: 1120px; margin: 0 auto; }
+
+    .footer-top {
+      display: flex; flex-direction: column;
+      gap: 1.75rem; padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-logo {
+      display: flex; align-items: center;
+      gap: 8px; text-decoration: none;
+    }
+
+    .footer-logo-mark {
+      width: 28px; height: 28px;
+      background: var(--orange); border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 800; color: white;
+    }
+
+    .footer-logo-name {
+      font-size: 0.78rem; font-weight: 800;
+      color: white; letter-spacing: -0.3px;
+    }
+
+    .footer-tagline {
+      font-size: 0.72rem; color: rgba(255,255,255,0.3);
+      line-height: 1.6; max-width: 220px; margin-top: 0.65rem;
+    }
+
+    .footer-email {
+      font-size: 0.72rem; color: var(--orange);
+      text-decoration: none; font-weight: 500;
+      margin-top: 0.5rem; display: block;
+    }
+
+    .footer-nav-label {
+      font-size: 0.55rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      margin-bottom: 0.65rem; display: block;
+    }
+
+    .footer-nav-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+    .footer-nav-links a {
+      font-size: 0.82rem; font-weight: 500;
+      color: rgba(255,255,255,0.4); text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-nav-links a:hover { color: white; }
+
+    .footer-bottom { display: flex; flex-direction: column; gap: 4px; }
+
+    .footer-legal p, .footer-copyright {
+      font-size: 0.62rem; color: rgba(255,255,255,0.18);
+    }
+
+    /* ── FADE UP ── */
+    .fade-up {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── DESKTOP UPGRADES ── */
+    @media (min-width: 480px) {
+      /* 2-col product grid from 480px */
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      /* Switch cards back to vertical layout on 2-col */
+      .product-card { flex-direction: column; gap: 0; }
+      .product-card-icon {
+        margin-bottom: 0.75rem;
+        width: auto; height: auto;
+        background: none; border-radius: 0;
+        font-size: 1.4rem;
+        display: block;
+      }
+    }
+
+    @media (min-width: 560px) {
+      .hero-buttons { flex-direction: row; }
+      .btn-primary, .btn-secondary { width: auto; }
+      .cta-buttons { flex-direction: row; justify-content: center; }
+    }
+
+    @media (min-width: 768px) {
+      .navbar { padding: 0 2rem; height: 64px; }
+      .navbar-links { display: flex; }
+      .hamburger { display: none; }
+      .section-pad { padding: 5rem 2rem; }
+      .hero { padding: 100px 2rem 5rem; }
+      .hero::before { width: 600px; height: 600px; }
+      .hero-subline { font-size: 1.05rem; }
+      .hero-metrics {
+        display: flex; max-width: 680px;
+        grid-template-columns: none;
+      }
+      .hero-metric {
+        flex: 1;
+        border-right: 1px solid var(--border);
+        border-bottom: none;
+      }
+      .hero-metric:nth-child(2) { border-right: 1px solid var(--border); }
+      .hero-metric:nth-child(3) { border-bottom: none; }
+      .hero-metric:nth-child(4) { border-right: none; }
+      .products-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .who-supply-grid {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 2.5rem; align-items: start;
+      }
+      .why-grid {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 2.5rem; align-items: start;
+      }
+      .retailer-list { margin-bottom: 0; }
+      .reasons-list { margin-bottom: 0; }
+      .footer-top {
+        display: grid; grid-template-columns: auto 1fr; gap: 3rem;
+      }
+      .footer-nav-links { justify-content: flex-end; }
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between; align-items: center;
+      }
+      .cta-section { padding: 5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <a href="/" class="navbar-logo">
+      <div class="navbar-logo-mark">F</div>
+      <div style="display:flex;flex-direction:column;gap:1px;">
+        <span class="navbar-logo-name">FLAME WORLD</span>
+        <span class="navbar-logo-sub">Limited</span>
+      </div>
+    </a>
+    <ul class="navbar-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/products">Products</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </nav>
+
+  <!-- ── MOBILE MENU ── -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-badge">
+      <div class="mobile-menu-badge-dot"></div>
+      <span class="mobile-menu-badge-text">FLAME WORLD LIMITED</span>
+    </div>
+    <nav class="mobile-menu-links">
+      <a href="/" class="mobile-menu-link">
+        Home
+        <span class="mobile-menu-arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#f97316" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+      <a href="/about" class="mobile-menu-link">
+        About
+        <span class="mobile-menu-arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#f97316" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+      <a href="/products" class="mobile-menu-link">
+        Products
+        <span class="mobile-menu-arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#f97316" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+      <a href="/contact" class="mobile-menu-link">
+        Contact
+        <span class="mobile-menu-arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#f97316" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </nav>
+    <div class="mobile-menu-cta">
+      <a href="mailto:Sadikabrar38@gmail.com?subject=Trade%20Account%20Enquiry"
+        class="mobile-cta-btn mobile-cta-primary">
+        Open a Trade Account
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2.5 7h9M7.5 3.5l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="mailto:Sadikabrar38@gmail.com?subject=General%20Enquiry"
+        class="mobile-cta-btn mobile-cta-secondary">
+        Contact Our Team
+      </a>
+    </div>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge fade-up">
+        <div class="hero-badge-dot"></div>
+        <span class="hero-badge-text">UK Wholesale Supplier</span>
+      </div>
+      <h1 class="hero-headline fade-up">
+        Reliable Wholesale Supply
+        for UK <span>Convenience Stores</span>
+      </h1>
+      <p class="hero-subline fade-up">
+        A <strong>family-run wholesaler</strong> supplying confectionery,
+        drinks, personal care, and everyday essentials to independent
+        shops across the UK.
+      </p>
+      <div class="hero-buttons fade-up">
+        <a href="mailto:Sadikabrar38@gmail.com?subject=Trade%20Account%20Enquiry" class="btn-primary">
+          Open a Trade Account
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2.5 7h9M7.5 3.5l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="mailto:Sadikabrar38@gmail.com?subject=General%20Enquiry" class="btn-secondary">
+          Contact Our Team
+        </a>
+      </div>
+      <div class="hero-metrics fade-up">
+        <div class="hero-metric">
+          <span class="hero-metric-value">100+</span>
+          <span class="hero-metric-label">Product Lines</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-value">6</span>
+          <span class="hero-metric-label">Categories</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-value">5+</span>
+          <span class="hero-metric-label">Retailer Types</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-value">UK</span>
+          <span class="hero-metric-label">Nationwide</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHO WE SUPPLY ── -->
+  <section class="who-supply section-pad">
+    <div class="section-inner">
+      <span class="section-eyebrow fade-up">Who We Supply</span>
+      <h2 class="section-headline fade-up">
+        Supporting Independent
+        <span>Retailers Across the UK</span>
+      </h2>
+      <p class="section-subline fade-up">
+        Whether you're running one store or several, we provide
+        consistent, dependable supply you can build your business around.
+      </p>
+      <div class="who-supply-grid">
+        <div class="retailer-list fade-up" id="retailerList"></div>
+        <div class="who-callout fade-up">
+          <p class="who-callout-title">Single store or multiple locations?</p>
+          <p class="who-callout-text">
+            We work with retailers of all sizes — from a single off-licence
+            to owners managing several stores. The same reliability,
+            the same responsiveness, whatever your scale.
+          </p>
+          <div class="who-callout-highlight">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1.5L2.5 4v5c0 3.5 2.2 6 5.5 7 3.3-1 5.5-3.5 5.5-7V4L8 1.5Z"
+                stroke="#f97316" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M5.5 8l2 2 3.5-3.5" stroke="#f97316" stroke-width="1.4"
+                stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Consistent supply — whatever your size</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHAT WE SUPPLY ── -->
+  <section class="what-supply section-pad">
+    <div class="section-inner">
+      <span class="section-eyebrow fade-up">What We Supply</span>
+      <h2 class="section-headline fade-up">
+        Products That <span>Sell Every Day</span>
+      </h2>
+      <p class="section-subline fade-up">
+        Every category in our range was chosen for one reason —
+        customers buy it regularly. No dead stock. No guesswork.
+      </p>
+      <div class="products-grid">
+        <div class="product-card fade-up">
+          <div class="product-card-icon">🍬</div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">Confectionery</h3>
+            <p class="product-card-desc">Popular sweets and impulse-purchase favourites ideal for checkout displays.</p>
+          </div>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-card-icon">⚡</div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">Energy Drinks</h3>
+            <p class="product-card-desc">High-demand beverages that remain strong sellers in convenience retail.</p>
+          </div>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-card-icon">🥤</div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">Soft Drinks</h3>
+            <p class="product-card-desc">Popular lines customers expect on every convenience store shelf.</p>
+          </div>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-card-icon">🧴</div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">Personal Care</h3>
+            <p class="product-card-desc">Essential toiletries and hygiene products in consistent demand.</p>
+          </div>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-card-icon">🔌</div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">Mobile Accessories</h3>
+            <p class="product-card-desc">Chargers and phone accessories — reliable add-on sales for any counter.</p>
+          </div>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-card-icon">📦</div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">Everyday Essentials</h3>
+            <p class="product-card-desc">Fast-moving consumer goods that keep shelves productive and customers returning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY CHOOSE US ── -->
+  <section class="why-choose section-pad">
+    <div class="section-inner">
+      <span class="section-eyebrow fade-up">Why Choose Us</span>
+      <h2 class="section-headline fade-up">
+        A Wholesale Partner
+        <span>Built Around Your Needs</span>
+      </h2>
+      <p class="section-subline fade-up">
+        We're not a large distributor managing thousands of accounts.
+        We're a family business — and that changes how we work.
+      </p>
+      <div class="why-grid">
+        <div class="reasons-list fade-up" id="reasonsList"></div>
+        <div class="why-closing fade-up">
+          <p class="why-closing-quote">
+            Because we operate as a family business, every customer
+            matters — not just as an account, but as a relationship
+            we're invested in keeping.
+          </p>
+          <p class="why-closing-sub">
+            That means when you call, someone answers. When stock
+            matters, we make it available. When something needs
+            resolving, we resolve it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <span class="cta-eyebrow fade-up">Get Started</span>
+      <h2 class="cta-headline fade-up">
+        Looking for a dependable
+        <span>wholesale partner?</span>
+      </h2>
+      <p class="cta-subline fade-up">
+        Open a trade account today and start ordering with confidence.
+        We're ready to support your business.
+      </p>
+      <div class="cta-buttons fade-up">
+        <a href="mailto:Sadikabrar38@gmail.com?subject=Trade%20Account%20Enquiry"
+          class="btn-cta-primary">
+          Contact Us Today
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2.5 7h9M7.5 3.5l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="mailto:Sadikabrar38@gmail.com?subject=Product%20Information%20Request"
+          class="btn-cta-ghost">
+          Request Product Info
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <a href="/" class="footer-logo">
+            <div class="footer-logo-mark">F</div>
+            <span class="footer-logo-name">FLAME WORLD LIMITED</span>
+          </a>
+          <p class="footer-tagline">
+            UK wholesale supply for independent retailers —
+            built on reliability, competitive pricing, and genuine service.
+          </p>
+          <a href="mailto:Sadikabrar38@gmail.com" class="footer-email">
+            Sadikabrar38@gmail.com
+          </a>
+        </div>
+        <div>
+          <span class="footer-nav-label">Pages</span>
+          <div class="footer-nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/products">Products</a>
+            <a href="/contact">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <p>FLAME WORLD LIMITED · Registered in England & Wales</p>
+          <p>Company Number: 16901294</p>
+        </div>
+        <span class="footer-copyright">
+          © <span id="year"></span> FLAME WORLD LIMITED. All rights reserved.
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Retailer list
+    const retailers = [
+      'Independent off-licences', 'Corner shops',
+      'Convenience stores', 'Local retailers', 'Small grocery stores',
+    ];
+    document.getElementById('retailerList').innerHTML = retailers.map(name => `
+      <div class="retailer-item">
+        <div class="retailer-icon">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M2 6.5l3 3 6-6" stroke="white" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="retailer-name">${name}</span>
+      </div>
+    `).join('');
+
+    // Reasons list
+    const reasons = [
+      'Family-run and service-focused',
+      'Competitive wholesale pricing',
+      'Reliable stock availability',
+      'Fast and responsive communication',
+      'Trusted by independent retailers',
+    ];
+    document.getElementById('reasonsList').innerHTML = reasons.map(r => `
+      <div class="reason-item">
+        <div class="reason-check">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="reason-text">${r}</span>
+      </div>
+    `).join('');
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+      mobileMenu.setAttribute('aria-hidden', !isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Fade up
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      }),
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

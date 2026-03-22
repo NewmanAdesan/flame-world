@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact FLAME WORLD LIMITED — Trade Enquiries & Wholesale Supply</title>
+  <meta name="description" content="Get in touch with FLAME WORLD LIMITED to open a trade account or request product information. We welcome enquiries from independent retailers across the UK." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #f97316;
+      --orange-dark: #ea6c0a;
+      --orange-light: #fff7ed;
+      --orange-mid: #ffedd5;
+      --dark: #1c1917;
+      --text: #292524;
+      --text-mid: #57534e;
+      --text-light: #a8a29e;
+      --border: #e7e5e4;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.25rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-logo {
+      display: flex; align-items: center;
+      gap: 9px; text-decoration: none; z-index: 201;
+    }
+
+    .navbar-logo-mark {
+      width: 32px; height: 32px;
+      background: var(--orange); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; font-weight: 800; color: white; flex-shrink: 0;
+    }
+
+    .navbar-logo-name {
+      font-size: 0.82rem; font-weight: 800;
+      color: var(--dark); letter-spacing: -0.3px; line-height: 1;
+    }
+
+    .navbar-logo-sub {
+      font-size: 0.55rem; font-weight: 600;
+      color: var(--text-light); letter-spacing: 0.08em;
+      text-transform: uppercase; line-height: 1;
+    }
+
+    .navbar-links {
+      display: none; align-items: center;
+      gap: 2rem; list-style: none;
+    }
+
+    .navbar-links a {
+      text-decoration: none; font-size: 0.875rem;
+      font-weight: 500; color: var(--text-mid); transition: color 0.2s;
+    }
+
+    .navbar-links a:hover { color: var(--text); }
+    .navbar-links a.active { color: var(--orange); font-weight: 600; }
+
+    .hamburger {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      width: 40px; height: 40px;
+      border-radius: 10px; border: 1.5px solid var(--border);
+      background: white; cursor: pointer; gap: 5px;
+      z-index: 201;
+      transition: border-color 0.2s, background 0.2s; flex-shrink: 0;
+    }
+
+    .hamburger:hover { border-color: var(--orange); background: var(--orange-light); }
+
+    .hamburger-line {
+      width: 18px; height: 2px; background: var(--dark);
+      border-radius: 2px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: center;
+    }
+
+    .hamburger.open .hamburger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 190; background: white;
+      display: flex; flex-direction: column;
+      padding: 80px 1.5rem 2rem;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.open { transform: translateX(0); }
+
+    .mobile-menu-badge {
+      display: flex; align-items: center;
+      gap: 6px; margin-bottom: 1.5rem;
+    }
+
+    .mobile-menu-badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%; background: var(--orange);
+    }
+
+    .mobile-menu-badge-text {
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .mobile-menu-links {
+      display: flex; flex-direction: column;
+      gap: 0; flex: 1; margin-bottom: 2rem;
+    }
+
+    .mobile-menu-link {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--dark); letter-spacing: -0.3px;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu-link:first-child { border-top: 1px solid var(--border); }
+    .mobile-menu-link:hover { color: var(--orange); }
+
+    .mobile-menu-arrow {
+      width: 28px; height: 28px;
+      background: var(--orange-light); border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-cta { display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .mobile-cta-btn {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 1rem; border-radius: 14px;
+      font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
+    }
+
+    .mobile-cta-primary { background: var(--orange); color: white; }
+    .mobile-cta-primary:hover { background: var(--orange-dark); }
+    .mobile-cta-secondary {
+      background: var(--orange-light); color: var(--orange);
+      border: 1px solid rgba(249,115,22,0.2);
+    }
+
+    /* ── CONTACT HERO ── */
+    .contact-hero {
+      background: var(--orange-light);
+      padding: 90px 1.25rem 2.5rem;
+      position: relative; overflow: hidden;
+    }
+
+    .contact-hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 280px; height: 280px;
+      background: radial-gradient(ellipse at 90% 10%, rgba(249,115,22,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .contact-hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1120px; margin: 0 auto; width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(249,115,22,0.1);
+      border: 1px solid rgba(249,115,22,0.25);
+      border-radius: 100px;
+      padding: 5px 12px; margin-bottom: 1.1rem;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%; background: var(--orange);
+    }
+
+    .hero-badge-text {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .contact-hero-headline {
+      font-size: clamp(1.9rem, 7vw, 3.4rem);
+      font-weight: 800; color: var(--dark);
+      line-height: 1.05; letter-spacing: -1.5px;
+      margin-bottom: 1rem;
+    }
+
+    .contact-hero-headline span { color: var(--orange); }
+
+    .contact-hero-subline {
+      font-size: 0.975rem; color: var(--text-mid);
+      line-height: 1.7; max-width: 500px;
+    }
+
+    /* ── MAIN CONTACT SECTION ── */
+    .contact-main {
+      background: white;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .contact-inner {
+      max-width: 1120px; margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    /* ── CONTACT DETAILS CARD ── */
+    .contact-details-card {
+      background: var(--dark);
+      border-radius: 20px; padding: 1.75rem;
+      position: relative; overflow: hidden;
+    }
+
+    .contact-details-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-dark));
+    }
+
+    .contact-card-eyebrow {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 0.65rem; display: block;
+    }
+
+    .contact-card-title {
+      font-size: 1.1rem; font-weight: 800;
+      color: white; margin-bottom: 0.5rem;
+      letter-spacing: -0.3px;
+    }
+
+    .contact-card-sub {
+      font-size: 0.85rem; color: rgba(255,255,255,0.5);
+      line-height: 1.6; margin-bottom: 1.5rem;
+    }
+
+    .contact-detail-items {
+      display: flex; flex-direction: column; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-detail-item {
+      display: flex; align-items: flex-start; gap: 0.875rem;
+      padding: 0.875rem 1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+    }
+
+    .contact-detail-icon {
+      width: 32px; height: 32px;
+      background: rgba(249,115,22,0.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-label {
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 2px;
+    }
+
+    .contact-detail-value {
+      font-size: 0.875rem; font-weight: 600; color: white;
+    }
+
+    .contact-detail-value a {
+      color: var(--orange); text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-detail-value a:hover { color: #fb923c; }
+
+    /* Company number badge */
+    .company-number-badge {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: rgba(249,115,22,0.1);
+      border: 1px solid rgba(249,115,22,0.2);
+      border-radius: 12px; padding: 0.875rem 1rem;
+    }
+
+    .company-number-badge-icon {
+      width: 28px; height: 28px;
+      background: rgba(249,115,22,0.2);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .company-number-label {
+      font-size: 0.62rem; font-weight: 600;
+      color: rgba(255,255,255,0.4); text-transform: uppercase;
+      letter-spacing: 0.08em; margin-bottom: 1px;
+    }
+
+    .company-number-value {
+      font-size: 0.875rem; font-weight: 700; color: var(--orange);
+    }
+
+    /* ── TRADE ENQUIRY CARD ── */
+    .trade-enquiry-card {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .trade-card-header {
+      background: var(--orange);
+      padding: 1.5rem 1.75rem;
+    }
+
+    .trade-card-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 100px; padding: 4px 10px;
+      margin-bottom: 0.75rem;
+    }
+
+    .trade-card-tag-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%; background: white;
+    }
+
+    .trade-card-tag-text {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase; color: white;
+    }
+
+    .trade-card-title {
+      font-size: 1.2rem; font-weight: 800;
+      color: white; letter-spacing: -0.3px; margin-bottom: 0.5rem;
+    }
+
+    .trade-card-desc {
+      font-size: 0.85rem; color: rgba(255,255,255,0.8); line-height: 1.6;
+    }
+
+    .trade-card-body {
+      background: white; padding: 1.5rem 1.75rem;
+    }
+
+    .trade-card-points {
+      display: flex; flex-direction: column;
+      gap: 0.65rem; margin-bottom: 1.5rem;
+    }
+
+    .trade-card-point {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+
+    .trade-card-point-check {
+      width: 18px; height: 18px;
+      background: var(--orange-mid);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trade-card-point-text {
+      font-size: 0.85rem; font-weight: 500; color: var(--text-mid);
+    }
+
+    .btn-trade-primary {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; background: var(--orange); color: white;
+      border: none; border-radius: 14px;
+      padding: 0.9rem 1.5rem; width: 100%;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.2s; min-height: 50px;
+    }
+
+    .btn-trade-primary:hover {
+      background: var(--orange-dark);
+      box-shadow: 0 8px 24px rgba(249,115,22,0.35);
+    }
+
+    .trade-card-note {
+      font-size: 0.72rem; color: var(--text-light);
+      text-align: center; margin-top: 0.75rem;
+    }
+
+    /* ── WHAT TO EXPECT ── */
+    .what-to-expect {
+      background: var(--orange-light);
+      padding: 2.5rem 1.25rem;
+    }
+
+    .expect-inner { max-width: 1120px; margin: 0 auto; }
+
+    .expect-eyebrow {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 0.5rem; display: block;
+    }
+
+    .expect-headline {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 800; color: var(--dark);
+      line-height: 1.1; letter-spacing: -0.8px;
+      margin-bottom: 0.65rem;
+    }
+
+    .expect-headline span { color: var(--orange); }
+
+    .expect-subline {
+      font-size: 0.925rem; color: var(--text-mid);
+      line-height: 1.7; margin-bottom: 1.5rem;
+    }
+
+    .expect-steps {
+      display: flex; flex-direction: column; gap: 0;
+    }
+
+    .expect-step {
+      display: flex; align-items: flex-start;
+      gap: 1rem; padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(249,115,22,0.15);
+    }
+
+    .expect-step:last-child { border-bottom: none; }
+
+    .expect-step-number {
+      width: 32px; height: 32px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 800; color: white;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    .expect-step-title {
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 0.25rem;
+    }
+
+    .expect-step-desc {
+      font-size: 0.8rem; color: var(--text-mid); line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #0c0a09;
+      padding: 2.5rem 1.25rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-inner { max-width: 1120px; margin: 0 auto; }
+
+    .footer-top {
+      display: flex; flex-direction: column;
+      gap: 1.75rem; padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-logo {
+      display: flex; align-items: center;
+      gap: 8px; text-decoration: none;
+    }
+
+    .footer-logo-mark {
+      width: 28px; height: 28px;
+      background: var(--orange); border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 800; color: white;
+    }
+
+    .footer-logo-name {
+      font-size: 0.78rem; font-weight: 800;
+      color: white; letter-spacing: -0.3px;
+    }
+
+    .footer-tagline {
+      font-size: 0.72rem; color: rgba(255,255,255,0.3);
+      line-height: 1.6; max-width: 220px; margin-top: 0.65rem;
+    }
+
+    .footer-email {
+      font-size: 0.72rem; color: var(--orange);
+      text-decoration: none; font-weight: 500;
+      margin-top: 0.5rem; display: block;
+    }
+
+    .footer-nav-label {
+      font-size: 0.55rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      margin-bottom: 0.65rem; display: block;
+    }
+
+    .footer-nav-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+    .footer-nav-links a {
+      font-size: 0.82rem; font-weight: 500;
+      color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s;
+    }
+
+    .footer-nav-links a:hover { color: white; }
+
+    .footer-bottom { display: flex; flex-direction: column; gap: 4px; }
+
+    .footer-legal p, .footer-copyright {
+      font-size: 0.62rem; color: rgba(255,255,255,0.18);
+    }
+
+    /* ── FADE UP ── */
+    .fade-up {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── DESKTOP UPGRADES ── */
+    @media (min-width: 768px) {
+      .navbar { padding: 0 2rem; height: 64px; }
+      .navbar-links { display: flex; }
+      .hamburger { display: none; }
+      .contact-hero { padding: 110px 2rem 5rem; }
+      .contact-hero::before { width: 500px; height: 500px; }
+      .contact-main { padding: 5rem 2rem; }
+      .what-to-expect { padding: 5rem 2rem; }
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem; align-items: start;
+      }
+      .expect-steps {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+      .expect-step {
+        border-right: 1px solid rgba(249,115,22,0.15);
+        border-bottom: 1px solid rgba(249,115,22,0.15);
+        padding: 1.25rem;
+      }
+      .expect-step:nth-child(2) { border-right: none; }
+      .expect-step:nth-child(3) { border-bottom: none; }
+      .expect-step:nth-child(4) { border-right: none; border-bottom: none; }
+      .footer-top {
+        display: grid; grid-template-columns: auto 1fr; gap: 3rem;
+      }
+      .footer-nav-links { justify-content: flex-end; }
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between; align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <a href="/" class="navbar-logo">
+      <div class="navbar-logo-mark">F</div>
+      <div style="display:flex;flex-direction:column;gap:1px;">
+        <span class="navbar-logo-name">FLAME WORLD</span>
+        <span class="navbar-logo-sub">Limited</span>
+      </div>
+    </a>
+    <ul class="navbar-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/products">Products</a></li>
+      <li><a href="/contact" class="active">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </nav>
+
+  <!-- ── MOBILE MENU ── -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-badge">
+      <div class="mobile-menu-badge-dot"></div>
+      <span class="mobile-menu-badge-text">FLAME WORLD LIMITED</span>
+    </div>
+    <nav class="mobile-menu-links">
+      <a href="/" class="mobile-menu-link">Home
+        <span class="mobile-menu-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#f97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="/about" class="mobile-menu-link">About
+        <span class="mobile-menu-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#f97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="/products" class="mobile-menu-link">Products
+        <span class="mobile-menu-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#f97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="/contact" class="mobile-menu-link">Contact
+        <span class="mobile-menu-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#f97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </nav>
+    <div class="mobile-menu-cta">
+      <a href="mailto:Sadikabrar38@gmail.com?subject=Trade%20Account%20Enquiry" class="mobile-cta-btn mobile-cta-primary">
+        Open a Trade Account
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7.5 3.5l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="mailto:Sadikabrar38@gmail.com?subject=General%20Enquiry" class="mobile-cta-btn mobile-cta-secondary">Contact Our Team</a>
+    </div>
+  </div>
+
+  <!-- ── CONTACT HERO ── -->
+  <section class="contact-hero">
+    <div class="contact-hero-inner">
+      <div class="hero-badge fade-up">
+        <div class="hero-badge-dot"></div>
+        <span class="hero-badge-text">Get In Touch</span>
+      </div>
+      <h1 class="contact-hero-headline fade-up">
+        Let's Talk <span>Wholesale Supply</span>
+      </h1>
+      <p class="contact-hero-subline fade-up">
+        Whether you want to open a trade account, ask about our product
+        range, or simply find out if we're the right fit — we're ready
+        to hear from you.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── MAIN CONTACT ── -->
+  <section class="contact-main">
+    <div class="contact-inner">
+      <div class="contact-grid">
+
+        <!-- Contact details -->
+        <div class="contact-details-card fade-up">
+          <span class="contact-card-eyebrow">Company Details</span>
+          <p class="contact-card-title">FLAME WORLD LIMITED</p>
+          <p class="contact-card-sub">
+            UK wholesale supplier to independent retailers.
+            Registered in England & Wales.
+          </p>
+
+          <div class="contact-detail-items">
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                  <path d="M2.5 4.5c0-.8.7-1.5 1.5-1.5h7c.8 0 1.5.7 1.5 1.5v6c0 .8-.7 1.5-1.5 1.5H4c-.8 0-1.5-.7-1.5-1.5v-6Z" stroke="#f97316" stroke-width="1.3"/>
+                  <path d="M2.5 5l5 3.5L12.5 5" stroke="#f97316" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="contact-detail-label">Email</p>
+                <p class="contact-detail-value">
+                  <a href="mailto:Sadikabrar38@gmail.com">Sadikabrar38@gmail.com</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                  <path d="M7.5 1C4.5 1 2 3.5 2 6.5c0 4 5.5 7.5 5.5 7.5S13 10.5 13 6.5C13 3.5 10.5 1 7.5 1Z" stroke="#f97316" stroke-width="1.3"/>
+                  <circle cx="7.5" cy="6.5" r="1.5" stroke="#f97316" stroke-width="1.3"/>
+                </svg>
+              </div>
+              <div>
+                <p class="contact-detail-label">Business Type</p>
+                <p class="contact-detail-value">Wholesale supply to independent retailers</p>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                  <rect x="2" y="2" width="11" height="11" rx="2" stroke="#f97316" stroke-width="1.3"/>
+                  <path d="M5 7.5h5M7.5 5v5" stroke="#f97316" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="contact-detail-label">Registered</p>
+                <p class="contact-detail-value">England & Wales</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="company-number-badge">
+            <div class="company-number-badge-icon">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <path d="M6.5 1L1.5 3.5v4c0 3 2 5 5 5.5 3-0.5 5-2.5 5-5.5v-4L6.5 1Z"
+                  stroke="#f97316" stroke-width="1.3" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="company-number-label">Company Number</p>
+              <p class="company-number-value">16901294</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trade enquiry card -->
+        <div class="trade-enquiry-card fade-up">
+          <div class="trade-card-header">
+            <div class="trade-card-tag">
+              <div class="trade-card-tag-dot"></div>
+              <span class="trade-card-tag-text">Trade Enquiries</span>
+            </div>
+            <p class="trade-card-title">Open a Trade Account</p>
+            <p class="trade-card-desc">
+              If you're an off-licence, convenience shop, or independent
+              retailer — get in touch and we'll discuss your requirements.
+            </p>
+          </div>
+          <div class="trade-card-body">
+            <div class="trade-card-points">
+              <div class="trade-card-point">
+                <div class="trade-card-point-check">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                    <path d="M1.5 4.5l2 2 4-4" stroke="#f97316" stroke-width="1.4"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="trade-card-point-text">We'll discuss your product requirements</span>
+              </div>
+              <div class="trade-card-point">
+                <div class="trade-card-point-check">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                    <path d="M1.5 4.5l2 2 4-4" stroke="#f97316" stroke-width="1.4"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="trade-card-point-text">We'll share pricing and availability</span>
+              </div>
+              <div class="trade-card-point">
+                <div class="trade-card-point-check">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                    <path d="M1.5 4.5l2 2 4-4" stroke="#f97316" stroke-width="1.4"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="trade-card-point-text">No obligation — just a conversation</span>
+              </div>
+              <div class="trade-card-point">
+                <div class="trade-card-point-check">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                    <path d="M1.5 4.5l2 2 4-4" stroke="#f97316" stroke-width="1.4"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="trade-card-point-text">We respond as soon as possible</span>
+              </div>
+            </div>
+            <a href="mailto:Sadikabrar38@gmail.com?subject=Trade%20Enquiry%20-%20Open%20Account"
+              class="btn-trade-primary">
+              Send Trade Enquiry
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M2.5 7h9M7.5 3.5l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <p class="trade-card-note">
+              Opens your email app with a pre-filled subject line
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHAT TO EXPECT ── -->
+  <section class="what-to-expect">
+    <div class="expect-inner">
+      <span class="expect-eyebrow fade-up">What Happens Next</span>
+      <h2 class="expect-headline fade-up">
+        Simple Process. <span>Fast Response.</span>
+      </h2>
+      <p class="expect-subline fade-up">
+        Getting started with FLAME WORLD LIMITED is straightforward —
+        no lengthy forms, no complicated onboarding.
+      </p>
+      <div class="expect-steps fade-up">
+        <div class="expect-step">
+          <div class="expect-step-number">1</div>
+          <div>
+            <p class="expect-step-title">Send your enquiry</p>
+            <p class="expect-step-desc">Drop us an email with your business name and what you're looking for.</p>
+          </div>
+        </div>
+        <div class="expect-step">
+          <div class="expect-step-number">2</div>
+          <div>
+            <p class="expect-step-title">We get back to you</p>
+            <p class="expect-step-desc">Our team responds as soon as possible to discuss your requirements.</p>
+          </div>
+        </div>
+        <div class="expect-step">
+          <div class="expect-step-number">3</div>
+          <div>
+            <p class="expect-step-title">We agree supply terms</p>
+            <p class="expect-step-desc">We'll confirm pricing, availability, and how the supply relationship works.</p>
+          </div>
+        </div>
+        <div class="expect-step">
+          <div class="expect-step-number">4</div>
+          <div>
+            <p class="expect-step-title">Start ordering</p>
+            <p class="expect-step-desc">Your account is set up and you can start placing orders straight away.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <a href="/" class="footer-logo">
+            <div class="footer-logo-mark">F</div>
+            <span class="footer-logo-name">FLAME WORLD LIMITED</span>
+          </a>
+          <p class="footer-tagline">UK wholesale supply for independent retailers — built on reliability, competitive pricing, and genuine service.</p>
+          <a href="mailto:Sadikabrar38@gmail.com" class="footer-email">Sadikabrar38@gmail.com</a>
+        </div>
+        <div>
+          <span class="footer-nav-label">Pages</span>
+          <div class="footer-nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/products">Products</a>
+            <a href="/contact">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <p>FLAME WORLD LIMITED · Registered in England & Wales</p>
+          <p>Company Number: 16901294</p>
+        </div>
+        <span class="footer-copyright">© <span id="year"></span> FLAME WORLD LIMITED. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+      mobileMenu.setAttribute('aria-hidden', !isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Fade up
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      }),
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
